@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1000">
+  <title>WEB DESIGN PORTFOLIO</title>
+  <style>
+    /* ----------------------------------
+       全体・共通スタイル（シンプルなゴシック系）
+       ---------------------------------- */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      line-height: 1.6;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5; /* ブラウザ閲覧用の背景色 */
+    }
+
+    /* 16:9 の横型スライド枠 */
+    .slide {
+      background-color: #ffffff;
+      width: 1000px;
+      height: 562px;
+      margin: 40px auto;
+      padding: 40px 50px;
+      position: relative;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      
+      /* PDF出力・印刷時にここで綺麗に改ページする */
+      page-break-after: always;
+    }
+
+    /* スライド上部の共通見出し（表紙以外） */
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #333333;
+      padding-bottom: 10px;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    /* ----------------------------------
+       SLIDE 01：COVER（表紙）用スタイル
+       ---------------------------------- */
+    .cover-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* 垂直方向の中央揃え */
+      align-items: center;     /* 水平方向の中央揃え */
+      text-align: center;
+    }
+    .cover-title {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin: 0 0 20px 0;
+      color: #111111;
+    }
+    .cover-name {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin: 0;
+      color: #666666;
+    }
+
+    /* ----------------------------------
+       SLIDE 02：ABOUT ME（略歴）用スタイル
+       ---------------------------------- */
+    .about-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .about-table th, .about-table td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 20px 0; /* 職種を削った分、少し上下の余白を広げてバランスをとっています */
+      font-size: 15px;
+      vertical-align: top;
+    }
+    .about-table th {
+      text-align: left;
+      width: 20%;
+      font-weight: 700;
+      color: #555555;
+    }
+    .about-table ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .about-table li {
+      margin-bottom: 6px;
+    }
+
+    /* ----------------------------------
+       SLIDE 03〜：WORKS（制作実績）用スタイル
+       ---------------------------------- */
+    .works-container {
+      position: relative;
+      width: 100%;
+      height: 425px;
+    }
+
+    /* 【左上】テキスト要素エリア */
+    .work-text-block {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 520px;
+      height: 200px;
+    }
+    .work-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #111111;
+    }
+    .work-url {
+      font-size: 13px;
+      margin: 0 0 20px 0;
+    }
+    .work-url a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+    .info-flex {
+      display: flex;
+      gap: 30px;
+    }
+    .info-section {
+      flex: 1;
+    }
+    .info-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #555555;
+      margin-bottom: 4px;
+    }
+    .info-content {
+      font-size: 13.5px;
+      margin: 0;
+      color: #444444;
+    }
+
+    /* 【左下】PCデザインスクショ配置エリア */
+    .work-pc-block {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 520px;
+      height: 205px;
+    }
+    .pc-placeholder {
+      width: 100%;
+      height: 100%;
+      background-color: #f9f9f9;
+      border: 1px dashed #cccccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888888;
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pc-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* 【右側】スマホデザインスクショ配置エリア */
+    .work-sp-block {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 425px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .sp-placeholder {
+      width: 240px;
+      height: 100%;
+      background-color: #f9f9f9;
+      border: 1px dashed #cccccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888888;
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sp-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    /* ----------------------------------
+       新設：OTHER WORKS（リンク集）用スタイル
+       ---------------------------------- */
+    .links-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+    }
+    .links-list li {
+      display: flex;
+      align-items: baseline;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 12px 0;
+    }
+    .links-list li:last-child {
+      border-bottom: none;
+    }
+    .link-title {
+      font-weight: 700;
+      font-size: 15px;
+      width: 450px; /* タイトルの幅を固定してURLの開始位置を揃える */
+      color: #222222;
+    }
+    .link-url-text {
+      font-size: 14px;
+    }
+    .link-url-text a {
+      color: #0066cc;
+      text-decoration: none;
+    }
+    .link-url-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* ----------------------------------
+       印刷・PDF出力用調整
+       ---------------------------------- */
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .slide {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1枚目：表紙 -->
+  <div class="slide">
+    <div class="cover-content">
+      <div class="cover-title">ポートフォリオ</div>
+      <div class="cover-name">欄 壮汰</div>
+    </div>
+  </div>
+
+  <!-- 2枚目：ABOUT ME -->
+  <div class="slide">
+    <h1>ABOUT ME</h1>
+    
+    <table class="about-table">
+      <tr>
+        <th>氏名</th>
+        <td>欄 壮汰</td>
+      </tr>
+      <tr>
+        <th>略歴</th>
+        <td>
+          東京工科大学のメディア学部に入学後、主に映像制作について学び、アーティストのライブや有料コンテンツの企画制作にも携わりました。卒業後はWeb制作会社、株式会社あとらす二十一に入社し、派遣スタッフとして株式会社オートバックスセブンに常駐しながら同社ECサイトのLPデザイン・コーデイング、広告出稿用も含めたバナーの作成、メルマガ作成を担当してきました。
+        </td>
+      </tr>
+      <tr>
+        <th>スキル</th>
+        <td>
+          <ul>
+            <li><strong>Design:</strong> Photoshop, Illustrator, Figma, XD</li>
+            <li><strong>Coding:</strong> HTML5, CSS3, JavaScript(更新程度)</li>
+            <li><strong>Movie:</strong> Premire Pro(実務経験は無し)</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 3枚目：WORKS 1 -->
+  <div class="slide">
+    <h1>WORKS</h1>
+    
+    <div class="works-container">
+      
+      <div class="work-text-block">
+        <h2 class="work-title">- オートバックス公式通販サイト -<br>はじめての方向けLP</h2>
+        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/information/guide/first" target="_blank">https://shop.autobacs.com/ja/information/guide/first</a></p>
+        
+        <div class="info-flex">
+          <div class="info-section">
+            <p class="info-label">【LPについて】</p>
+            <p class="info-content">
+              オートバックス公式通販サイトのメリットや、マイアカウント登録方法からご注文の流れまで、はじめての方向けの解説ページ。
+            </p>
+          </div>
+          
+          <div class="info-section">
+            <p class="info-label">【担当範囲】</p>
+            <p class="info-content">
+              デザイン / コーディング / 公開後の改修、更新業務
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="work-pc-block">
+        <div class="pc-placeholder">
+          <img src="img/img_first_pc.png" alt="">
+        </div>
+      </div>
+      
+      <div class="work-sp-block">
+        <div class="sp-placeholder">
+          <img src="img/img_first_sp.png" alt="">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4枚目：WORKS 2 -->
+  <div class="slide">
+    <h1>WORKS</h1>
+    
+    <div class="works-container">
+      
+      <div class="work-text-block">
+        <h2 class="work-title">- オートバックス公式通販サイト -<br>ダンロップ SYNCHRO WEATHER特集LP</h2>
+        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/feature/synchroweather" target="_blank">https://shop.autobacs.com/ja/feature/synchroweather</a></p>
+        
+        <div class="info-flex">
+          <div class="info-section">
+            <p class="info-label">【LPについて】</p>
+            <p class="info-content">
+              ダンロップのオールシーズンタイヤ「SYNCHROWEATHER」を紹介し、PLPへのリンクを設置した特集LP。
+            </p>
+          </div>
+          
+          <div class="info-section">
+            <p class="info-label">【担当範囲】</p>
+            <p class="info-content">
+              デザイン / コーディング / 公開後の改修、更新業務
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="work-pc-block">
+        <div class="pc-placeholder">
+          <img src="img/img_synchroweather_pc.png" alt="">
+        </div>
+      </div>
+      
+      <div class="work-sp-block">
+        <div class="sp-placeholder">
+          <img src="img/img_synchroweather_sp.png" alt="">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5枚目：WORKS 3 -->
+  <div class="slide">
+    <h1>WORKS</h1>
+    
+    <div class="works-container">
+      
+      <div class="work-text-block">
+        <h2 class="work-title">- オートバックス公式通販サイト -<br>カーペイント調色システム MINIMIX特集LP</h2>
+        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/feature/minimix" target="_blank">https://shop.autobacs.com/ja/feature/minimix</a></p>
+        
+        <div class="info-flex">
+          <div class="info-section">
+            <p class="info-label">【LPについて】</p>
+            <p class="info-content">
+              カーペイント用品の特集LP。サービスの説明と、PLPへのリンク、関連商品へのリンクを設置
+            </p>
+          </div>
+          
+          <div class="info-section">
+            <p class="info-label">【担当範囲】</p>
+            <p class="info-content">
+              デザイン / コーディング / 公開後の改修、更新業務
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="work-pc-block">
+        <div class="pc-placeholder">
+          <img src="img/img_minimix_pc.png" alt="">
+        </div>
+      </div>
+      
+      <div class="work-sp-block">
+        <div class="sp-placeholder">
+          <img src="img/img_minimix_sp.png" alt="">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5枚目：WORKS 4 -->
+  <div class="slide">
+    <h1>WORKS</h1>
+    
+    <div class="works-container">
+      
+      <div class="work-text-block">
+        <h2 class="work-title">- オートバックス公式通販サイト -<br>バッテリー適合検索ページ</h2>
+        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/matching-search/popular?type=battery" target="_blank">https://shop.autobacs.com/ja/matching-search/popular?type=battery</a></p>
+        
+        <div class="info-flex">
+          <div class="info-section">
+            <p class="info-label">【LPについて】</p>
+            <p class="info-content">
+              適合バッテリーを車種から探すことが出来るページ<br>（「型式指定番号・類別区分番号から検索」部分は対応外）
+            </p>
+          </div>
+          
+          <div class="info-section">
+            <p class="info-label">【担当範囲】</p>
+            <p class="info-content">
+              デザイン / コーディング / 公開後の改修、更新業務
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="work-pc-block">
+        <div class="pc-placeholder">
+          <img src="img/img_battery_pc.png" alt="">
+        </div>
+      </div>
+      
+      <div class="work-sp-block">
+        <div class="sp-placeholder">
+          <img src="img/img_battery_sp.png" alt="">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       7枚目：OTHER WORKS（その他制作LPリンク集）
+       ========================================================================== -->
+  <div class="slide">
+    <h1>OTHER WORKS</h1>
+    
+    <ul class="links-list">
+      <!-- 実績の数に合わせて、以下の <li>...</li> の塊を自由に増やしたり減らしたりしてください -->
+      <li>
+        <span class="link-title">- オートバックス公式通販サイト - 電気自動車(EV車)用タイヤの選び方ガイド</span>
+        <span class="link-url-text"><a href="https://shop.autobacs.com/ja/feature/ev-tire" target="_blank">https://shop.autobacs.com/ja/feature/ev-tire</a></span>
+      </li>
+      <li>
+        <span class="link-title">- オートバックス公式通販サイト - ブリヂストンのタイヤを商品ブランドから検索</span>
+        <span class="link-url-text"><a href="https://shop.autobacs.com/ja/feature/summer-tire/bridgestone" target="_blank">https://shop.autobacs.com/ja/feature/summer-tire/bridgestone</a></span>
+      </li>
+      <li>
+        <span class="link-title">- オートバックス公式通販サイト - 防災グッズ特集</span>
+        <span class="link-url-text"><a href="https://shop.autobacs.com/ja/feature/bousai" target="_blank">https://shop.autobacs.com/ja/feature/bousai</a></span>
+      </li>
+    </ul>
+  </div>
+
+</body>
+</html>
