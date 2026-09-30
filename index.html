@@ -1,490 +1,691 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="viewport" content="width=1000">
-  <title>WEB DESIGN PORTFOLIO</title>
-  <style>
-    /* ----------------------------------
-       全体・共通スタイル（シンプルなゴシック系）
-       ---------------------------------- */
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-      line-height: 1.6;
-      color: #333333;
-      margin: 0;
-      padding: 0;
-      background-color: #f5f5f5; /* ブラウザ閲覧用の背景色 */
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欄壮汰 - ポートフォリオ -</title>
+<!-- Google Fonts (Noto Sans JP, Montserrat, Oswald) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ----------------------------------
+       Reset & Basic Settings
+    ---------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: #2b1f1d;
+    /* ドットグリッドの背景模様を追加 */
+    background-color: #f8f6f0;
+    background-image: radial-gradient(rgba(43, 31, 29, 0.08) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    line-height: 1.6;
+    overflow-x: hidden; /* 横スクロール防止 */
+    position: relative;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
 
-    /* 16:9 の横型スライド枠 */
-    .slide {
-      background-color: #ffffff;
-      width: 1000px;
-      height: 562px;
-      margin: 40px auto;
-      padding: 40px 50px;
-      position: relative;
-      display: block;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      
-      /* PDF出力・印刷時にここで綺麗に改ページする */
-      page-break-after: always;
-    }
+/* ----------------------------------
+       Animated Background Blobs (背景アニメーション)
+    ---------------------------------- */
+.bg-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    animation: float 18s infinite ease-in-out alternate;
+}
+.blob-1 {
+    width: 350px;
+    height: 350px;
+    background: #e2803b;
+    top: 10%;
+    left: -5%;
+    animation-duration: 20s;
+}
+.blob-2 {
+    width: 450px;
+    height: 450px;
+    background: #f1ebd9;
+    top: 50%;
+    right: -10%;
+    animation-duration: 25s;
+    animation-delay: -5s;
+}
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: #d4a373;
+    bottom: 5%;
+    left: 20%;
+    animation-duration: 18s;
+    animation-delay: -10s;
+}
 
-    /* スライド上部の共通見出し（表紙以外） */
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      border-bottom: 2px solid #333333;
-      padding-bottom: 10px;
-      margin-top: 0;
-      margin-bottom: 25px;
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
     }
+    50% {
+        transform: translate(60px, 80px) scale(1.15) rotate(180deg);
+    }
+    100% {
+        transform: translate(-40px, 40px) scale(0.9) rotate(360deg);
+    }
+}
 
-    /* ----------------------------------
-       SLIDE 01：COVER（表紙）用スタイル
-       ---------------------------------- */
-    .cover-content {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center; /* 垂直方向の中央揃え */
-      align-items: center;     /* 水平方向の中央揃え */
-      text-align: center;
-    }
-    .cover-title {
-      font-size: 42px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      margin: 0 0 20px 0;
-      color: #111111;
-    }
-    .cover-name {
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      margin: 0;
-      color: #666666;
-    }
+/* ----------------------------------
+       Header (Fixed)
+    ---------------------------------- */
+header {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 60px;
+    background-color: rgba(248, 246, 240, 0.85);
+    backdrop-filter: blur(8px);
+    color: #2b1f1d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 1000;
+}
+.header-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+.header-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+.header-nav a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    transition: color 0.2s ease;
+}
+.header-nav a:hover {
+    color: #e2803b;
+}
 
-    /* ----------------------------------
-       SLIDE 02：ABOUT ME（略歴）用スタイル
-       ---------------------------------- */
-    .about-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-    .about-table th, .about-table td {
-      border-bottom: 1px solid #e0e0e0;
-      padding: 20px 0; /* 職種を削った分、少し上下の余白を広げてバランスをとっています */
-      font-size: 15px;
-      vertical-align: top;
-    }
-    .about-table th {
-      text-align: left;
-      width: 20%;
-      font-weight: 700;
-      color: #555555;
-    }
-    .about-table ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-    .about-table li {
-      margin-bottom: 6px;
-    }
+/* ----------------------------------
+       Top Main Visual (Hero Section Replacement)
+    ---------------------------------- */
+.top-hero {
+    margin-top: 60px;
+    position: relative;
+    width: 100vw;
+    height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: transparent;
+}
+/* 右から左へ無限ループする流れる英語テキスト */
+.top-hero-bg-wrapper {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    display: flex;
+    user-select: none;
+    pointer-events: none;
+}
+.top-hero-bg-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16rem;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.08);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    padding-right: 0;
+    animation: marquee 16s linear infinite;
+}
+@keyframes marquee {
+0% {
+transform: translateX(0%);
+}
+100% {
+transform: translateX(-50%);
+}
+}
+/* 前面の中央日本語タイトル */
+.top-hero-title {
+    position: relative;
+    z-index: 2;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #2b1f1d;
+    letter-spacing: 0.12em;
+}
 
-    /* ----------------------------------
-       SLIDE 03〜：WORKS（制作実績）用スタイル
-       ---------------------------------- */
-    .works-container {
-      position: relative;
-      width: 100%;
-      height: 425px;
-    }
+/* ----------------------------------
+       Section Common Styles
+    ---------------------------------- */
+section,
+#about-section {
+    scroll-margin-top: 90px;
+}
 
-    /* 【左上】テキスト要素エリア */
-    .work-text-block {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 520px;
-      height: 200px;
-    }
-    .work-title {
-      font-size: 21px;
-      font-weight: 700;
-      margin: 0 0 4px 0;
-      color: #111111;
-    }
-    .work-url {
-      font-size: 13px;
-      margin: 0 0 20px 0;
-    }
-    .work-url a {
-      color: #0066cc;
-      text-decoration: none;
-    }
-    .info-flex {
-      display: flex;
-      gap: 30px;
-    }
-    .info-section {
-      flex: 1;
-    }
-    .info-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #555555;
-      margin-bottom: 4px;
-    }
-    .info-content {
-      font-size: 13.5px;
-      margin: 0;
-      color: #444444;
-    }
+section {
+    padding: 50px 20px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.section-title h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #2b1f1d;
+}
+.section-title p {
+    font-size: 0.9rem;
+    color: #777;
+    font-weight: 500;
+    margin-top: 4px;
+}
 
-    /* 【左下】PCデザインスクショ配置エリア */
-    .work-pc-block {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 520px;
-      height: 205px;
-    }
-    .pc-placeholder {
-      width: 100%;
-      height: 100%;
-      background-color: #f9f9f9;
-      border: 1px dashed #cccccc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #888888;
-      font-size: 13px;
-      position: relative;
-      overflow: hidden;
-    }
-    .pc-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-    }
+/* ----------------------------------
+       WORK Section
+    ---------------------------------- */
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+.card-link {
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-link:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #f1ebd9;
+    overflow: hidden;
+}
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.card-body {
+    padding: 24px;
+}
+.card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2b1f1d;
+    margin-bottom: 8px;
+}
+.card-subtitle {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 16px;
+}
+.card-tags {
+    display: flex;
+    gap: 8px;
+}
+.tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    background-color: #f2efe9;
+    color: #555;
+    border-radius: 4px;
+    font-weight: 500;
+}
 
-    /* 【右側】スマホデザインスクショ配置エリア */
-    .work-sp-block {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 340px;
-      height: 425px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .sp-placeholder {
-      width: 240px;
-      height: 100%;
-      background-color: #f9f9f9;
-      border: 1px dashed #cccccc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #888888;
-      font-size: 13px;
-      position: relative;
-      overflow: hidden;
-    }
-    .sp-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-    }
+/* ----------------------------------
+       ABOUT Section
+    ---------------------------------- */
+#about-section {
+    width: 100%;
+    background-color: rgba(229, 229, 229, 0.85);
+    backdrop-filter: blur(4px);
+    padding: 60px 20px 80px;
+    margin: 40px 0;
+}
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.about-content {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+    margin-top: 40px;
+}
+.about-profile {
+    flex: 1;
+}
+.profile-name {
+    font-size: 2.2rem;
+    font-weight: 900;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #888;
+    margin-bottom: 20px;
+    color: #000;
+    letter-spacing: 0.02em;
+}
+.profile-name span {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-left: 8px;
+}
+.profile-list {
+    list-style: none;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 2.2;
+    color: #000;
+}
+.about-history {
+    flex: 1.2;
+    border-left: 1.5px solid #555;
+    padding-left: 40px;
+}
+.history-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 24px;
+    color: #000;
+}
+.history-timeline {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 12px;
+    column-gap: 24px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #000;
+}
+.history-arrow {
+    grid-column: 1 / -1;
+    font-size: 1.1rem;
+    margin-top: -6px;
+    margin-bottom: -6px;
+}
 
-    /* ----------------------------------
-       新設：OTHER WORKS（リンク集）用スタイル
-       ---------------------------------- */
-    .links-list {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0 0 0;
-    }
-    .links-list li {
-      display: flex;
-      align-items: baseline;
-      border-bottom: 1px solid #e0e0e0;
-      padding: 12px 0;
-    }
-    .links-list li:last-child {
-      border-bottom: none;
-    }
-    .link-title {
-      font-weight: 700;
-      font-size: 15px;
-      width: 450px; /* タイトルの幅を固定してURLの開始位置を揃える */
-      color: #222222;
-    }
-    .link-url-text {
-      font-size: 14px;
-    }
-    .link-url-text a {
-      color: #0066cc;
-      text-decoration: none;
-    }
-    .link-url-text a:hover {
-      text-decoration: underline;
-    }
+/* ----------------------------------
+       TOOL Section
+    ---------------------------------- */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+.tool-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid #eee;
+}
+.tool-icon {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+.tool-category {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: #2b1f1d;
+    letter-spacing: 0.05em;
+}
+.tool-desc {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 12px;
+}
+.tool-items {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #e2803b;
+}
 
-    /* ----------------------------------
-       印刷・PDF出力用調整
-       ---------------------------------- */
-    @media print {
-      body {
-        background-color: #ffffff;
-      }
-      .slide {
-        margin: 0;
-        box-shadow: none;
-      }
-    }
-  </style>
+/* ----------------------------------
+       MAIL Section
+    ---------------------------------- */
+.contact-form {
+    max-width: 650px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+.form-group {
+    margin-bottom: 24px;
+}
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #2b1f1d;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: #fafafa;
+    transition: border-color 0.2s ease;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #e2803b;
+    background-color: #fff;
+}
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #2b1f1d;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+.submit-btn:hover {
+    background-color: #e2803b;
+}
+
+/* ----------------------------------
+       Responsive
+    ---------------------------------- */
+@media (max-width: 768px) {
+header {
+    padding: 0 20px;
+}
+.header-nav ul {
+    gap: 15px;
+}
+.header-nav a {
+    font-size: 0.75rem;
+}
+.top-hero {
+    height: 160px;
+}
+.top-hero-bg-text {
+    font-size: 6.5rem;
+}
+.top-hero-title {
+    font-size: 1.2rem;
+}
+#about-section {
+    padding: 40px 20px 60px;
+}
+.about-content {
+    flex-direction: column;
+    gap: 40px;
+}
+.about-history {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1.5px solid #555;
+    padding-top: 30px;
+}
+.contact-form {
+    padding: 24px;
+}
+}
+</style>
 </head>
 <body>
 
-  <!-- 1枚目：表紙 -->
-  <div class="slide">
-    <div class="cover-content">
-      <div class="cover-title">ポートフォリオ</div>
-      <div class="cover-name">欄 壮汰</div>
+<!-- 背景の動的オブジェクト -->
+<div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<!-- 1. 固定ヘッダー -->
+<header>
+    <div class="header-title">SOTA MASEKI</div>
+    <nav class="header-nav">
+        <ul>
+            <li><a href="#work">WORKS</a></li>
+            <li><a href="#about-section">ABOUT</a></li>
+            <li><a href="#tool">TOOL</a></li>
+            <li><a href="#mail">MAIL</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- 2. トップメインビジュアル（ウィンドウ幅いっぱいの動的ヒーローエリア） -->
+<div class="top-hero">
+    <div class="top-hero-bg-wrapper"> <span class="top-hero-bg-text">SOTAMASEKIPORTFOLIOPAGE</span> <span class="top-hero-bg-text">SOTAMASEKIPORTFOLIOPAGE</span> </div>
+    <div class="top-hero-title">欄壮汰 - ポートフォリオ -</div>
+</div>
+
+<!-- 3. WORK セクション -->
+<section id="work">
+    <div class="section-title">
+        <h2>WORKS</h2>
+        <p>制作実績</p>
     </div>
-  </div>
-
-  <!-- 2枚目：ABOUT ME -->
-  <div class="slide">
-    <h1>ABOUT ME</h1>
     
-    <table class="about-table">
-      <tr>
-        <th>氏名</th>
-        <td>欄 壮汰</td>
-      </tr>
-      <tr>
-        <th>略歴</th>
-        <td>
-          東京工科大学のメディア学部に入学後、主に映像制作について学び、アーティストのライブや有料コンテンツの企画制作にも携わりました。卒業後はWeb制作会社、株式会社あとらす二十一に入社し、派遣スタッフとして株式会社オートバックスセブンに常駐しながら同社ECサイトのLPデザイン・コーデイング、広告出稿用も含めたバナーの作成、メルマガ作成を担当してきました。
-        </td>
-      </tr>
-      <tr>
-        <th>スキル</th>
-        <td>
-          <ul>
-            <li><strong>Design:</strong> Photoshop, Illustrator, Figma, XD</li>
-            <li><strong>Coding:</strong> HTML5, CSS3, JavaScript(更新程度)</li>
-            <li><strong>Movie:</strong> Premire Pro(実務経験は無し)</li>
-          </ul>
-        </td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- 3枚目：WORKS 1 -->
-  <div class="slide">
-    <h1>WORKS</h1>
-    
-    <div class="works-container">
-      
-      <div class="work-text-block">
-        <h2 class="work-title">- オートバックス公式通販サイト -<br>はじめての方向けLP</h2>
-        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/information/guide/first" target="_blank">https://shop.autobacs.com/ja/information/guide/first</a></p>
-        
-        <div class="info-flex">
-          <div class="info-section">
-            <p class="info-label">【LPについて】</p>
-            <p class="info-content">
-              オートバックス公式通販サイトのメリットや、マイアカウント登録方法からご注文の流れまで、はじめての方向けの解説ページ。
-            </p>
-          </div>
-          
-          <div class="info-section">
-            <p class="info-label">【担当範囲】</p>
-            <p class="info-content">
-              デザイン / コーディング / 公開後の改修、更新業務
-            </p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="work-pc-block">
-        <div class="pc-placeholder">
-          <img src="img/img_first_pc.png" alt="">
-        </div>
-      </div>
-      
-      <div class="work-sp-block">
-        <div class="sp-placeholder">
-          <img src="img/img_first_sp.png" alt="">
-        </div>
-      </div>
-
+    <div class="works-grid"> 
+        <!-- LP 1 -->
+        <a href="https://shop.autobacs.com/ja/information/guide/first" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-img-wrapper">
+                <img src="img/img_first_pc.png" alt="オートバックス公式通販サイト">
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">オートバックス公式通販サイト</h3>
+                <p class="card-subtitle">はじめまして！ オートバックスでカーライフを楽しみませんか？</p>
+                <div class="card-tags"> <span class="tag">デザイン</span> <span class="tag">コーディング</span> </div>
+            </div>
+        </a> 
+        <!-- LP 2 -->
+        <a href="https://shop.autobacs.com/ja/feature/synchroweather" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-img-wrapper">
+                <img src="img/img_synchroweather_pc.png" alt="オートバックス公式通販サイト">
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">オートバックス公式通販サイト</h3>
+                <p class="card-subtitle">ダンロップ SYNCHRO WEATHER特集LP</p>
+                <div class="card-tags"> <span class="tag">デザイン</span> <span class="tag">コーディング</span> </div>
+            </div>
+        </a> 
+        <!-- LP 3 -->
+        <a href="https://shop.autobacs.com/ja/feature/minimix" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-img-wrapper">
+                <img src="img/img_minimix_pc.png" alt="オートバックス公式通販サイト">
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">オートバックス公式通販サイト</h3>
+                <p class="card-subtitle">カーペイント調色システム MINIMIX特集LP</p>
+                <div class="card-tags"> <span class="tag">デザイン</span> <span class="tag">コーディング</span> </div>
+            </div>
+        </a> 
+        <!-- LP 4 -->
+        <a href="https://shop.autobacs.com/ja/matching-search/popular?type=battery" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-img-wrapper">
+                <img src="img/img_battery_pc.png" alt="オートバックス公式通販サイト">
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">オートバックス公式通販サイト</h3>
+                <p class="card-subtitle">バッテリー適合検索ページ</p>
+                <div class="card-tags"> <span class="tag">デザイン</span> <span class="tag">コーディング</span> </div>
+            </div>
+        </a> 
+        <!-- LP 5 -->
+        <a href="https://shop.autobacs.com/ja/feature/ev-tire" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-img-wrapper">
+                <img src="img/img_ev-tire_pc.png" alt="オートバックス公式通販サイト">
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">オートバックス公式通販サイト</h3>
+                <p class="card-subtitle">電気自動車(EV車)用タイヤの選び方ガイド</p>
+                <div class="card-tags"> <span class="tag">デザイン</span> <span class="tag">コーディング</span> </div>
+            </div>
+        </a> 
+        <!-- LP 6 -->
+        <a href="https://shop.autobacs.com/ja/feature/goodyear-asymmetric-6" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-img-wrapper">
+                <img src="img/img_gy-asymmetric-6_pc.png" alt="オートバックス公式通販サイト">
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">オートバックス公式通販サイト</h3>
+                <p class="card-subtitle">GOODYEAR EAGLE F1 ASYMMETRIC 6特集LP</p>
+                <div class="card-tags"> <span class="tag">デザイン</span> <span class="tag">コーディング</span> </div>
+            </div>
+        </a> 
     </div>
-  </div>
+</section>
 
-  <!-- 4枚目：WORKS 2 -->
-  <div class="slide">
-    <h1>WORKS</h1>
-    
-    <div class="works-container">
-      
-      <div class="work-text-block">
-        <h2 class="work-title">- オートバックス公式通販サイト -<br>ダンロップ SYNCHRO WEATHER特集LP</h2>
-        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/feature/synchroweather" target="_blank">https://shop.autobacs.com/ja/feature/synchroweather</a></p>
-        
-        <div class="info-flex">
-          <div class="info-section">
-            <p class="info-label">【LPについて】</p>
-            <p class="info-content">
-              ダンロップのオールシーズンタイヤ「SYNCHROWEATHER」を紹介し、PLPへのリンクを設置した特集LP。
-            </p>
-          </div>
-          
-          <div class="info-section">
-            <p class="info-label">【担当範囲】</p>
-            <p class="info-content">
-              デザイン / コーディング / 公開後の改修、更新業務
-            </p>
-          </div>
+<!-- 4. ABOUT セクション -->
+<div id="about-section">
+    <div class="about-container" id="about">
+        <div class="section-title">
+            <h2>ABOUT</h2>
+            <p>自分について</p>
         </div>
-      </div>
-      
-      <div class="work-pc-block">
-        <div class="pc-placeholder">
-          <img src="img/img_synchroweather_pc.png" alt="">
+        <div class="about-content"> 
+            <!-- 左側：基本情報 -->
+            <div class="about-profile">
+                <h3 class="profile-name">欄 壮汰 <span>(Maseki Sota)</span></h3>
+                <ul class="profile-list">
+                    <li>生年月日：1999/6/29</li>
+                    <li>出身：千葉県船橋市</li>
+                    <li>在住：東京都北区</li>
+                    <li>運転免許：〇(AT限定)</li>
+                    <li>資格：ITパスポート(2025/5)</li>
+                </ul>
+            </div>
+            
+            <!-- 右側：経歴 -->
+            <div class="about-history">
+                <h3 class="history-title">経歴</h3>
+                <div class="history-timeline">
+                    <div>2018/3</div>
+                    <div>千葉県立鎌ヶ谷高等学校 卒業</div>
+                    <div class="history-arrow">↓</div>
+                    <div>2022/3</div>
+                    <div>東京工科大学メディア学部 卒業</div>
+                    <div class="history-arrow">↓</div>
+                    <div>2022/4</div>
+                    <div>株式会社あとらす二十一 入社</div>
+                    <div class="history-arrow">↓</div>
+                    <div>現在</div>
+                    <div></div>
+                </div>
+            </div>
         </div>
-      </div>
-      
-      <div class="work-sp-block">
-        <div class="sp-placeholder">
-          <img src="img/img_synchroweather_sp.png" alt="">
-        </div>
-      </div>
-
     </div>
-  </div>
+</div>
 
-  <!-- 5枚目：WORKS 3 -->
-  <div class="slide">
-    <h1>WORKS</h1>
-    
-    <div class="works-container">
-      
-      <div class="work-text-block">
-        <h2 class="work-title">- オートバックス公式通販サイト -<br>カーペイント調色システム MINIMIX特集LP</h2>
-        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/feature/minimix" target="_blank">https://shop.autobacs.com/ja/feature/minimix</a></p>
-        
-        <div class="info-flex">
-          <div class="info-section">
-            <p class="info-label">【LPについて】</p>
-            <p class="info-content">
-              カーペイント用品の特集LP。サービスの説明と、PLPへのリンク、関連商品へのリンクを設置
-            </p>
-          </div>
-          
-          <div class="info-section">
-            <p class="info-label">【担当範囲】</p>
-            <p class="info-content">
-              デザイン / コーディング / 公開後の改修、更新業務
-            </p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="work-pc-block">
-        <div class="pc-placeholder">
-          <img src="img/img_minimix_pc.png" alt="">
-        </div>
-      </div>
-      
-      <div class="work-sp-block">
-        <div class="sp-placeholder">
-          <img src="img/img_minimix_sp.png" alt="">
-        </div>
-      </div>
-
+<!-- 5. TOOL セクション -->
+<section id="tool">
+    <div class="section-title">
+        <h2>TOOLS</h2>
+        <p>使用ツール・スキル</p>
     </div>
-  </div>
-
-  <!-- 5枚目：WORKS 4 -->
-  <div class="slide">
-    <h1>WORKS</h1>
-    
-    <div class="works-container">
-      
-      <div class="work-text-block">
-        <h2 class="work-title">- オートバックス公式通販サイト -<br>バッテリー適合検索ページ</h2>
-        <p class="work-url">URL: <a href="https://shop.autobacs.com/ja/matching-search/popular?type=battery" target="_blank">https://shop.autobacs.com/ja/matching-search/popular?type=battery</a></p>
-        
-        <div class="info-flex">
-          <div class="info-section">
-            <p class="info-label">【LPについて】</p>
-            <p class="info-content">
-              適合バッテリーを車種から探すことが出来るページ</p>
-          </div>
-          
-          <div class="info-section">
-            <p class="info-label">【担当範囲】</p>
-            <p class="info-content">
-              デザイン / コーディング(ページ中部の検索窓は対応外) / 公開後の改修、更新業務
-            </p>
-          </div>
+    <div class="tool-grid">
+        <div class="tool-card">
+            <div class="tool-icon">🎨</div>
+            <div class="tool-category">Design</div>
+            <div class="tool-desc">Webデザイン・バナー制作・UI/UXデザイン</div>
+            <div class="tool-items">Figma / Adobe XD / Photoshop / Illustrater</div>
         </div>
-      </div>
-      
-      <div class="work-pc-block">
-        <div class="pc-placeholder">
-          <img src="img/img_battery_pc.png" alt="">
+        <div class="tool-card">
+            <div class="tool-icon">💻</div>
+            <div class="tool-category">Coding</div>
+            <div class="tool-desc">レスポンシブコーディング・サイト更新運用</div>
+            <div class="tool-items">HTML / CSS / JavaScript</div>
         </div>
-      </div>
-      
-      <div class="work-sp-block">
-        <div class="sp-placeholder">
-          <img src="img/img_battery_sp.png" alt="">
+        <div class="tool-card">
+            <div class="tool-icon">🎬</div>
+            <div class="tool-category">Movie</div>
+            <div class="tool-desc">動画編集</div>
+            <div class="tool-items">Premiere Pro / Canva</div>
         </div>
-      </div>
-
     </div>
-  </div>
+</section>
 
-  <!-- ==========================================================================
-       7枚目：OTHER WORKS（その他制作LPリンク集）
-       ========================================================================== -->
-  <div class="slide">
-    <h1>OTHER WORKS</h1>
-    
-    <ul class="links-list">
-      <!-- 実績の数に合わせて、以下の <li>...</li> の塊を自由に増やしたり減らしたりしてください -->
-      <li>
-        <span class="link-title">- オートバックス公式通販サイト - 電気自動車(EV車)用タイヤの選び方ガイド</span>
-        <span class="link-url-text"><a href="https://shop.autobacs.com/ja/feature/ev-tire" target="_blank">https://shop.autobacs.com/ja/feature/ev-tire</a></span>
-      </li>
-      <li>
-        <span class="link-title">- オートバックス公式通販サイト - ブリヂストンのタイヤを商品ブランドから検索</span>
-        <span class="link-url-text"><a href="https://shop.autobacs.com/ja/feature/summer-tire/bridgestone" target="_blank">https://shop.autobacs.com/ja/feature/summer-tire/bridgestone</a></span>
-      </li>
-      <li>
-        <span class="link-title">- オートバックス公式通販サイト - 防災グッズ特集</span>
-        <span class="link-url-text"><a href="https://shop.autobacs.com/ja/feature/bousai" target="_blank">https://shop.autobacs.com/ja/feature/bousai</a></span>
-      </li>
-    </ul>
-  </div>
+<!-- 6. MAIL セクション -->
+<section id="mail">
+    <div class="section-title">
+        <h2>MAIL</h2>
+        <p>お問い合わせ</p>
+    </div>
+    <form class="contact-form" action="mailto:mase13momi629@gmail.com" method="post" enctype="text/plain">
+        <div class="form-group">
+            <label for="name">お名前</label>
+            <input type="text" id="name" name="お名前" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" name="メールアドレス" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+            <label for="message">メッセージ</label>
+            <textarea id="message" name="お問い合わせ内容" rows="5" placeholder="お問い合わせ内容をご記入ください" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">送信する</button>
+    </form>
+</section>
 
 </body>
 </html>
